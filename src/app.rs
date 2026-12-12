@@ -1,7 +1,7 @@
+use laravel::Application;
 use laravel::foundation::ApplicationBuilder;
-use laravel::{Application};
 
-use crate::http::middleware::{example_middleware};
+use crate::http::middleware::example_middleware;
 use crate::routes;
 
 pub fn configure() -> ApplicationBuilder {
