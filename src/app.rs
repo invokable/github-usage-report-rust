@@ -4,6 +4,8 @@ use laravel::foundation::ApplicationBuilder;
 use crate::http::middleware::example_middleware;
 use crate::routes;
 
+use laravel_rust_notify::NotificationsServiceProvider;
+
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
         .with_routing(|routing, _| {
@@ -17,6 +19,9 @@ pub fn configure() -> ApplicationBuilder {
             middleware.web(|web| {
                 web.append(example_middleware);
             });
+        })
+        .with_providers(|providers| {
+            providers.add(NotificationsServiceProvider);
         })
 }
 
