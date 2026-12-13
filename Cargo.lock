@@ -878,12 +878,8 @@ version = "0.1.0"
 dependencies = [
  "laravel-rust",
  "laravel-rust-notify",
- "mimalloc",
  "serde",
  "serde_json",
- "thiserror",
- "tokio",
- "tracing",
 ]
 
 [[package]]
@@ -1209,38 +1205,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "inertia-laravel-rust"
-version = "0.1.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1841756bd70b60b62797851c51064fd07604bdddc2d9a73dd81df600915ed803"
-dependencies = [
- "axum",
- "futures-util",
- "http",
- "http-body",
- "indexmap",
- "inertia-laravel-rust-macros",
- "jiff 1.1.1",
- "reqwest",
- "serde",
- "serde_json",
- "tower-layer",
- "tower-service",
- "tracing",
-]
-
-[[package]]
-name = "inertia-laravel-rust-macros"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8439b71c57856c8b250f35070b4a6a2fea830ab8acf49cde0edbdc4572525f9e"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.119",
-]
-
-[[package]]
 name = "infer"
 version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1497,7 +1461,6 @@ dependencies = [
  "http-body-util",
  "hyper",
  "hyper-util",
- "inertia-laravel-rust",
  "inventory",
  "jiff 1.1.1",
  "laravel-rust-cache",
@@ -1520,7 +1483,6 @@ dependencies = [
  "laravel-rust-workflow",
  "laravel-vite-rust",
  "log",
- "minijinja",
  "percent-encoding",
  "regex",
  "rustls",
@@ -1676,7 +1638,6 @@ dependencies = [
  "getrandom 0.4.4",
  "hex",
  "http",
- "inertia-laravel-rust",
  "inventory",
  "jiff 1.1.1",
  "laravel-rust-core",
@@ -1715,7 +1676,6 @@ dependencies = [
  "futures-util",
  "hex",
  "hmac",
- "inertia-laravel-rust",
  "inventory",
  "laravel-rust-core",
  "laravel-rust-database",
@@ -1773,7 +1733,6 @@ dependencies = [
  "http-body-util",
  "idna",
  "indexmap",
- "inertia-laravel-rust",
  "infer",
  "inventory",
  "ipnet",
@@ -1787,7 +1746,6 @@ dependencies = [
  "laravel-vite-rust",
  "matchit",
  "mime_guess",
- "minijinja",
  "multer",
  "num-bigint 0.5.1",
  "percent-encoding",
@@ -2043,15 +2001,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
 
 [[package]]
-name = "libmimalloc-sys"
-version = "0.1.49"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6a45a52f43e1c16f667ccfe4dd8c85b7f7c204fd5e3bf46c5b0db9a5c3c0b8e9"
-dependencies = [
- "cc",
-]
-
-[[package]]
 name = "linux-raw-sys"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2132,21 +2081,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
 
 [[package]]
-name = "memo-map"
-version = "0.3.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5449c8c750f1a07ea702bbd212bd999fceece9b3d1508b17023b3e174583124b"
-
-[[package]]
-name = "mimalloc"
-version = "0.1.52"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2d4139bb28d14ad1facf21d5eb8825051b326e172d216b39f6d31df53cc97862"
-dependencies = [
- "libmimalloc-sys",
-]
-
-[[package]]
 name = "mime"
 version = "0.3.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2160,19 +2094,6 @@ checksum = "f7c44f8e672c00fe5308fa235f821cb4198414e1c77935c1ab6948d3fd78550e"
 dependencies = [
  "mime",
  "unicase",
-]
-
-[[package]]
-name = "minijinja"
-version = "2.24.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "86886cf6dbf4e614b19c9a1eec9775f021869d7eadde0fc73921a81b90c9b4c9"
-dependencies = [
- "indexmap",
- "memo-map",
- "percent-encoding",
- "serde",
- "serde_json",
 ]
 
 [[package]]
@@ -2522,8 +2443,6 @@ dependencies = [
  "rustls",
  "rustls-pki-types",
  "rustls-platform-verifier",
- "serde",
- "serde_json",
  "sync_wrapper",
  "tokio",
  "tokio-rustls",

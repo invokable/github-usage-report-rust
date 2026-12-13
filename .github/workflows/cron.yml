@@ -1,0 +1,37 @@
+name: GitHub usage report
+
+on:
+    workflow_dispatch:
+    schedule:
+        - cron: '40 */3 * * *' # UTC
+
+permissions:
+    contents: read
+
+jobs:
+    report:
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        env:
+            CARGO_TERM_COLOR: always
+            CARGO_INCREMENTAL: 0
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: dtolnay/rust-toolchain@stable
+
+            - uses: Swatinem/rust-cache@v2
+
+            - name: Build
+              run: cargo build --locked
+
+            - name: Notify Discord
+              run: ./target/debug/github-usage-report-rust github:usage
+              env:
+                  APP_ENV: production
+                  APP_DEBUG: 'false'
+                  LOG_CHANNEL: stderr
+                  GH_USAGE_TOKEN: ${{ secrets.GH_USAGE_TOKEN }}
+                  GH_USAGE_USER: ${{ secrets.GH_USAGE_USER }}
+                  GH_USAGE_CREDITS: ${{ vars.GH_USAGE_CREDITS || '7000' }}
+                  DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
