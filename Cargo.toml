@@ -10,7 +10,7 @@ name = "app"
 
 [dependencies]
 laravel-rust = { version = "0.3", default-features = false }
-laravel-rust-notify = { version = "0.2.0", default-features = false, features = ["discord"] }
+laravel-rust-notify = { version = "0.2.1", default-features = false, features = ["discord"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 

@@ -1834,9 +1834,9 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-notify"
-version = "0.2.0"
+version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "baf611e3d2570c31e1409fac291fdc1138f64b2c753555c6971b1fbee8e95315"
+checksum = "8cc2d09a4a3993c9cbcc2fd55dedb465d458c04e2796f569409c7c7d4165e186"
 dependencies = [
  "laravel-rust",
  "serde",
