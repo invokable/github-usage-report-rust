@@ -1,34 +1,99 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# GitHub Usage Report
 
-## About Laravel
+A console-only [Laravel for Rust](https://laravel.com/rust) application that reports
+personal GitHub AI credit usage to Discord. Ported from
+[github-usage-report](https://github.com/invokable/github-usage-report), using
+[laravel-rust-notify](https://github.com/invokable/laravel-rust-notify).
 
-Laravel for Rust is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
+No database, frontend, Node.js, application key, queue worker, or web server is
+needed. GitHub Actions runs the command directly.
 
-- [Simple, fast routing engine](https://laravel.com/rust/docs/routing).
-- Modern frontends in React or Vue with [Inertia](https://laravel.com/rust/docs/inertia).
-- Expressive [request validation](https://laravel.com/rust/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/rust/docs/session) and [cache](https://laravel.com/rust/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/rust/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/rust/docs/migrations).
-- [Robust background job processing](https://laravel.com/rust/docs/queues).
-- [Concurrent task management](https://laravel.com/rust/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/rust/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/rust/docs/broadcasting).
+## Usage
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Requires Rust 1.99 or newer.
 
-## Learning Laravel
+Copy `.env.example` to `.env` and configure the following variables, or supply
+them directly in the process environment:
 
-Laravel for Rust has extensive and thorough [documentation](https://laravel.com/rust/docs), making it a breeze to get started with the framework. If you're new to Laravel for Rust, start with the [installation guide](https://laravel.com/rust/docs/installation).
+| Variable | Description | Default |
+| --- | --- | --- |
+| `GH_USAGE_TOKEN` | Personal access token for the account's billing API | Required |
+| `GH_USAGE_USER` | GitHub username whose personal usage is reported | Required |
+| `GH_USAGE_CREDITS` | Included AI credit allowance; a positive finite number | `7000` |
+| `DISCORD_WEBHOOK` | Discord webhook HTTPS URL | Required |
 
-## Code of Conduct
+```shell
+cargo run --locked -- github:usage
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+For a compiled binary:
 
-## Security Vulnerabilities
+```shell
+cargo build --locked
+./target/debug/github-usage-report-rust github:usage
+```
 
-Please review [our security policy](https://github.com/laravel/rust/security/policy) on how to report security vulnerabilities.
+Help is available without credentials:
+
+```shell
+cargo run --locked -- github:usage --help
+```
+
+The command uses
+[`GET /users/{username}/settings/billing/ai_credit/usage`](https://docs.github.com/en/rest/billing/usage?apiVersion=2026-03-10#get-billing-ai-credit-usage-report-for-a-user)
+with API version `2026-03-10`. A fine-grained personal access token needs **Plan
+user permissions (read)**. The endpoint reports usage billed to a personal
+Copilot plan, not an organization-managed license. Never commit a token or
+webhook URL.
+
+## Report
+
+All returned `usageItems` contribute to the `grossQuantity` and `grossAmount`
+totals. The usage percentage is total credits divided by the configured allowance
+times 100. Model rows remain in API order, including repeated model names.
+
+For example:
+
+```text
+**AI Credits**: 700 (10 %)
+**Cost**: 7
+
+- GPT-5: 100 / 1
+- Claude: 600 / 6
+```
+
+Discord receives one Components v2 message, built with
+`DiscordMessage::create().with(...)`: `flags: 32768` and a type-10 Text Display.
+The package enables `with_components=true` on the webhook request.
+
+Notifications are synchronous. An empty usage list sends zero totals. Missing or
+invalid settings, malformed API data, failed HTTP requests, and text exceeding
+Discord's 4,000-character Components v2 limit cause a nonzero exit. The command
+does not truncate, split, queue, or suppress reports.
+
+## GitHub Actions
+
+The [report workflow](.github/workflows/cron.yml) runs manually with
+`workflow_dispatch`, or at minute 40 every three hours (`40 */3 * * *`, UTC).
+Scheduled execution uses the default branch.
+
+Configure repository **Secrets** named `GH_USAGE_TOKEN`, `GH_USAGE_USER`, and
+`DISCORD_WEBHOOK`. Optionally set the repository **Variable** `GH_USAGE_CREDITS`;
+otherwise the workflow uses `7000`. No `.env` copy or application-key generation
+is necessary.
+
+## Development
+
+```shell
+cargo fmt --check
+cargo clippy --all-targets --locked -- -D warnings
+cargo test --locked
+```
+
+Tests use Laravel's HTTP and notification fakes without contacting GitHub or
+Discord. They cover aggregation, payloads, package delivery, configuration and
+HTTP failures, and the Components v2 text boundary.
 
 ## License
 
-Laravel for Rust is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+MIT. See [LICENSE.md](LICENSE.md).
